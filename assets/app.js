@@ -399,8 +399,8 @@
     </li>`;
   }
 
-  // Baris "Jumlah soal + Keluarkan soal baru" di atas daftar soal. Selalu tampil;
-  // tombol baru aktif setelah semua soal yang tampil selesai dikerjakan.
+  // Baris "Jumlah soal + Keluarkan soal baru" di atas daftar soal. Selalu tampil dan selalu aktif;
+  // jika masih ada soal yang belum selesai, klik tombol meminta konfirmasi dulu.
   function renderNewPack() {
     const form = $('newpack-form');
     form.hidden = !state.sync.ok;
@@ -411,14 +411,14 @@
     const input = $('np-count');
     if (document.activeElement !== input) input.value = state.countDraft ?? prefs().count;
     const btn = $('np-go');
-    if (btn.textContent !== 'Menyiapkan…') btn.disabled = !ready;
+    if (btn.textContent !== 'Menyiapkan…') btn.disabled = false;
     const hint = $('np-hint');
     hint.className = 'np-hint';
     if (!last) {
       hint.innerHTML = `Isi jumlah soal (1–${MAX_COUNT}), lalu klik <strong>Keluarkan soal baru</strong>.`;
     } else if (!ready) {
-      hint.innerHTML = `<strong>${sc.done} dari ${sc.count} soal selesai.</strong> Tombol aktif setelah semua soal selesai dikerjakan
-        (dijawab lalu ditandai Benar/Salah, atau dilewati). Soal bonus tidak wajib.`;
+      hint.innerHTML = `<strong>${sc.done} dari ${sc.count} soal selesai.</strong> Soal baru tetap bisa dikeluarkan sekarang.
+        Soal yang belum selesai bisa muncul lagi nanti sebagai soal ulangan. Soal bonus tidak wajib.`;
     } else {
       if (!sc.complete) {
         hint.classList.add('ready');
@@ -770,7 +770,10 @@
       return;
     }
     const last = lastPack();
-    if (last && !packScore(last).complete && !belowFloor(last.level)) return;
+    if (last && !packScore(last).complete && !belowFloor(last.level)) {
+      const sc = packScore(last);
+      if (!confirm(`Masih ada ${sc.count - sc.done} dari ${sc.count} soal paket ke-${last.no} yang belum selesai. Tetap keluarkan soal baru?`)) return;
+    }
     const bonus = !!(state.config.bonus?.enabled && state.config.bonus.perPack);
     const btn = $('np-go');
     btn.disabled = true;

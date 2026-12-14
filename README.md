@@ -3,9 +3,9 @@
 Website latihan matematika, pasangan dari dashboard OSN Informatika (`latihan-ken`). Bedanya: di sini **tidak ada jadwal mingguan**. Ken mengerjakan satu paket sampai selesai, lalu mengeluarkan paket baru sendiri.
 
 - **Isi jumlah soal** (1–30) di kolom *Jumlah soal* di atas daftar soal. Soal yang tampil persis sejumlah itu. Angka terakhir diingat.
-- **Tombol "Keluarkan soal baru"** selalu terlihat, tetapi baru **aktif setelah semua soal utama selesai dikerjakan**, yaitu sudah ditandai Benar/Salah atau dilewati.
+- **Tombol "Keluarkan soal baru"** selalu terlihat dan **selalu bisa diklik**. Jika masih ada soal utama yang belum selesai, muncul konfirmasi dulu; soal yang belum selesai bisa muncul lagi nanti sebagai soal ulangan.
 - Soal diambil dari arsip **AoPS Wiki**: AJHSME, AMC 8, AMC 10, AMC 12, dan AIME (sekitar 4.700 soal). Tingkat kesulitannya tersebar dari batas bawah sampai batas atas level (awal: rating 1400–2000; batas bawah `minRating` 1400).
-- **2 soal bonus tantangan** tampil di bawah soal utama, dengan rating di atas level sekarang (sampai +300). Bonus **tidak wajib**: tidak dihitung untuk naik level dan tidak menghalangi tombol *Keluarkan soal baru*. Matikan dengan `"bonus": { "enabled": false }` di `config.json`.
+- **2 soal bonus tantangan** tampil di bawah soal utama, dengan rating di atas level sekarang (sampai +300). Bonus **tidak wajib**: tidak dihitung untuk naik level. Matikan dengan `"bonus": { "enabled": false }` di `config.json`.
 - **Pembahasan terkunci 🔒** dan baru terbuka setelah soal dikerjakan dan jawabannya ditandai **Salah**.
 - **Isi soal tidak disalin.** Aplikasi hanya menyimpan nama lomba, tahun, dan nomor soal, lalu menautkan ke halaman AoPS Wiki. Tautan soal mengarah ke naskah lengkap (tanpa pembahasan).
 - **Rating** adalah perkiraan dari jenis lomba dan nomor soal: AJHSME 500–1460, AMC 8 600–1560, AMC 10 900–2100, AMC 12 1100–2420, AIME 1700–2680.
